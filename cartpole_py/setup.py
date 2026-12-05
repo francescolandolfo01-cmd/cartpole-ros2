@@ -26,6 +26,7 @@ setup(
         'console_scripts': [
         'fake_plant = cartpole_py.fake_plant:main',
         'state_monitor = cartpole_py.state_monitor:main',
+        'reset_client = cartpole_py.reset_client:main',
         ],
     },
 )
