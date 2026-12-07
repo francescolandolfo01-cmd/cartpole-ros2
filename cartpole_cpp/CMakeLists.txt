@@ -13,6 +13,7 @@ find_package(cartpole_interfaces REQUIRED)
 add_executable(state_monitor_cpp src/state_monitor.cpp)
 ament_target_dependencies(state_monitor_cpp rclcpp std_msgs cartpole_interfaces)
 install(TARGETS state_monitor_cpp DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
