@@ -4,6 +4,7 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float64MultiArray
 from std_srvs.srv import Trigger
+from cartpole_interfaces.msg import CartPoleState
 
 class FakePlant(Node):
 
@@ -14,7 +15,7 @@ class FakePlant(Node):
         self.f = 0.5
         self.t = 0.0
         # TODO: publisher su 'cart_pole/state', tipo Float64MultiArray, coda 10
-        self.publisher_ = self.create_publisher(Float64MultiArray, 'cart_pole/state', 10)
+        self.publisher_ = self.create_publisher(CartPoleState, 'cart_pole/state', 10)
         # TODO: timer con periodo self.Ts che chiama self.on_timer
         self.timer = self.create_timer(self.Ts, self.on_timer)
         self.srv = self.create_service(Trigger, 'fake_plant/reset', self.reset_cb)
@@ -24,9 +25,10 @@ class FakePlant(Node):
         A = self.get_parameter('amplitude').value
         theta = A*math.sin(2*math.pi*self.f*self.t)
         dtheta = A*2*math.pi*self.f*math.cos(2*math.pi*self.f*self.t)
-        msg = Float64MultiArray()
+        msg = CartPoleState()
         # TODO: msg.data = lista di 4 float [p, dp, theta, dtheta]
-        msg.data = [0.0, 0.0, theta, dtheta]
+        msg.theta = A*math.sin(2*math.pi*self.f*self.t)
+        msg.theta_dot = A*2*math.pi*self.f*math.cos(2*math.pi*self.f*self.t)
         # TODO: pubblica msg
         self.publisher_.publish(msg)
         self.t += self.Ts

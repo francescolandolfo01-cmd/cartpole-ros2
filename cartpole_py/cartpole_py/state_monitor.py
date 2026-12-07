@@ -3,7 +3,7 @@ import math
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float64MultiArray
-
+from cartpole_interfaces.msg import CartPoleState
 
 class StateMonitor(Node):
 
@@ -11,7 +11,7 @@ class StateMonitor(Node):
         super().__init__('state_monitor')
         # TODO: subscription a 'cart_pole/state', Float64MultiArray, self.on_state, coda 10
         self.subscription = self.create_subscription(
-            Float64MultiArray,
+            CartPoleState,
             'cart_pole/state',
             self.on_state,
             10)
@@ -19,7 +19,7 @@ class StateMonitor(Node):
 
     def on_state(self, msg):
         # TODO: theta_deg da msg.data (quale indice è θ?) con math.degrees
-        theta_deg = math.degrees(msg.data[2])
+        theta_deg = math.degrees(msg.theta)
         if abs(theta_deg) > 5.0:
             self.get_logger().warn(f'theta = {theta_deg:.2f} deg', throttle_duration_sec=1.0)
         else:
