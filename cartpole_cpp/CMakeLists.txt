@@ -17,6 +17,19 @@ ament_target_dependencies(state_monitor_cpp rclcpp std_msgs cartpole_interfaces)
 ament_target_dependencies(executor_demo_cpp rclcpp std_srvs cartpole_interfaces)
 install(TARGETS state_monitor_cpp DESTINATION lib/${PROJECT_NAME})
 install(TARGETS executor_demo_cpp DESTINATION lib/${PROJECT_NAME})
+find_package(Eigen3 REQUIRED)
+
+add_executable(plant_sim_cpp src/plant_sim.cpp)
+target_include_directories(plant_sim_cpp PRIVATE $ENV{HOME}/control-core/include)
+target_link_libraries(plant_sim_cpp Eigen3::Eigen)
+ament_target_dependencies(plant_sim_cpp rclcpp std_msgs cartpole_interfaces)
+
+add_executable(lqr_controller_cpp src/lqr_controller.cpp)
+target_include_directories(lqr_controller_cpp PRIVATE $ENV{HOME}/control-core/include)
+target_link_libraries(lqr_controller_cpp Eigen3::Eigen)
+ament_target_dependencies(lqr_controller_cpp rclcpp std_msgs cartpole_interfaces)
+
+install(TARGETS plant_sim_cpp lqr_controller_cpp DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)
