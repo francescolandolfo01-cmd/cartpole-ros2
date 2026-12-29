@@ -1,9 +1,9 @@
 import math
 
+from cartpole_interfaces.msg import CartPoleState
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Float64MultiArray
-from cartpole_interfaces.msg import CartPoleState
+
 
 class StateMonitor(Node):
 
@@ -25,10 +25,8 @@ class StateMonitor(Node):
         else:
             # TODO: info con lo stesso throttle
             self.get_logger().info(f'theta = {theta_deg:.2f} deg', throttle_duration_sec=1.0)
-            
 
 
-# TODO: main come quello del subscriber del tutorial, con StateMonitor
 def main(args=None):
     rclpy.init(args=args)
 
