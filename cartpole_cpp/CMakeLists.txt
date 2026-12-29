@@ -40,8 +40,14 @@ if(BUILD_TESTING)
   # the following line skips cpplint (only works in a git repo)
   # comment the line when this package is in a git repo and when
   # a copyright and license is added to all source files
+  # lo disattiviamo, perché il tuo stile è quello di clang-format (control-core) e i due formattatori non sono d'accordo tra loro.
   set(ament_cmake_cpplint_FOUND TRUE)
+  set(ament_cmake_uncrustify_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_lqr_gain test/test_lqr_gain.cpp)
+  target_include_directories(test_lqr_gain PRIVATE $ENV{HOME}/control-core/include)
+  target_link_libraries(test_lqr_gain Eigen3::Eigen)
 endif()
 
 ament_package()

@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/cartpole-ros2
+      - run: git clone --depth 1 https://github.com/francescolandolfo01-cmd/control-core.git "$HOME/control-core"
+      - run: apt-get update && rosdep update && rosdep install --from-paths src --ignore-src -y
+      # run: source di /opt/ros/jazzy/setup.bash && colcon build
+      - run: source /opt/ros/jazzy/setup.bash && colcon build
+      # run: source di /opt/ros/jazzy/setup.bash && colcon test && colcon test-result --verbose
+      - run: source /opt/ros/jazzy/setup.bash && colcon test && colcon test-result --verbose
