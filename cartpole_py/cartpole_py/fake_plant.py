@@ -11,7 +11,8 @@ class FakePlant(Node):
     def __init__(self):
         super().__init__('fake_plant')
         self.declare_parameter('amplitude', 0.1)
-        self.Ts = 0.01
+        self.declare_parameter('rate_hz', 100.0)
+        self.Ts = 1.0 / self.get_parameter('rate_hz').value
         self.f = 0.5
         self.t = 0.0
         # TODO: publisher su 'cart_pole/state', tipo Float64MultiArray, coda 10
